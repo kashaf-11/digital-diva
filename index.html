@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Digital Diva</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
@@ -13,97 +13,182 @@
   <nav class="navbar">
     <div class="logo">Digital Diva</div>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('services')">Services</a></li>
+      <li><a href="#" onclick="showPage('contact')">Contact</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-right">
+      <button class="mode-toggle" id="modeToggle" onclick="toggleMode()" title="Toggle mode">
+        <span id="modeIcon">☀️</span>
+      </button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <span class="badge">Creative Agency — Islamabad</span>
-      <h1>Creative Digital<br/><span class="accent">Solutions</span></h1>
-      <p>We help businesses grow online with modern design, development, and marketing services tailored for the digital age.</p>
-      <div class="hero-btns">
-        <a href="#services" class="btn-primary">Our Services</a>
-        <a href="#contact" class="btn-outline">Get in Touch</a>
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge">Creative Agency — Islamabad</span>
+        <h1>Creative Digital<br/><span class="accent">Solutions</span></h1>
+        <p>We help businesses grow online with modern design, development, and marketing services tailored for the digital age.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('services')">Our Services</button>
+          <button class="btn-outline" onclick="showPage('contact')">Get in Touch</button>
+        </div>
       </div>
-    </div>
-    <div class="hero-visual">
-      <div class="circle c1"></div>
-      <div class="circle c2"></div>
-      <div class="circle c3"></div>
-    </div>
-  </section>
+      <div class="hero-visual">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+      </div>
+    </section>
+    <!-- Quick stats -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num">50+</div><div class="stat-label">Projects Done</div></div>
+          <div class="stat-card"><div class="stat-num">30+</div><div class="stat-label">Happy Clients</div></div>
+          <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-label">Support</div></div>
+        </div>
+      </div>
+    </section>
+    <footer><p>© 2025 Digital Diva &nbsp;|&nbsp; Sector A, DHA Phase II, Islamabad, Pakistan</p></footer>
+  </div>
 
-  <!-- SERVICES -->
-  <section class="services" id="services">
-    <div class="container">
-      <div class="section-header">
-        <h2>Our Services</h2>
-        <p>Browse by category or view all</p>
-      </div>
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="design">Design</button>
-        <button class="filter-btn" data-filter="development">Development</button>
-        <button class="filter-btn" data-filter="marketing">Marketing</button>
-      </div>
-      <div class="cards-grid" id="cardsGrid"></div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <div class="section-header">
-        <h2>Contact Us</h2>
-        <p>We'd love to hear from you</p>
-      </div>
-      <div class="form-wrap">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="fname">First Name</label>
-            <input type="text" id="fname" placeholder="Sara"/>
+  <!-- ABOUT PAGE -->
+  <div class="page" id="page-about">
+    <section class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>About <span class="accent">Us</span></h2>
+          <p>Who we are and what we stand for</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <h3>We are Digital Diva</h3>
+            <p>Digital Diva is a creative digital agency based in Islamabad, Pakistan. We specialize in building modern, responsive websites and digital solutions that help businesses grow online.</p>
+            <p>Our team of passionate developers and designers work together to deliver high-quality projects on time. From startups to established businesses, we help everyone achieve their digital goals.</p>
+            <div class="about-values">
+              <div class="value-item"><span class="value-icon">🎯</span><div><strong>Our Mission</strong><p>To deliver creative and effective digital solutions that drive real results.</p></div></div>
+              <div class="value-item"><span class="value-icon">👁️</span><div><strong>Our Vision</strong><p>To be the most trusted digital agency in Pakistan.</p></div></div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="lname">Last Name</label>
-            <input type="text" id="lname" placeholder="Khan"/>
+          <div class="about-skills">
+            <h3>Our Skills</h3>
+            <div class="skill-bar"><div class="skill-label"><span>HTML & CSS</span><span>95%</span></div><div class="bar"><div class="bar-fill" style="width:95%"></div></div></div>
+            <div class="skill-bar"><div class="skill-label"><span>JavaScript</span><span>85%</span></div><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+            <div class="skill-bar"><div class="skill-label"><span>React</span><span>80%</span></div><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+            <div class="skill-bar"><div class="skill-label"><span>UI/UX Design</span><span>90%</span></div><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+            <div class="skill-bar"><div class="skill-label"><span>Node.js</span><span>75%</span></div><div class="bar"><div class="bar-fill" style="width:75%"></div></div></div>
           </div>
         </div>
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" placeholder="sara@example.com"/>
+        <!-- Team -->
+        <div class="team-section">
+          <h3>Meet the Team</h3>
+          <div class="team-grid">
+            <div class="team-card"><div class="team-avatar">👩‍💻</div><h4>Kashaf Nawaz</h4><p>Frontend Developer</p></div>
+            <div class="team-card"><div class="team-avatar">👨‍🎨</div><h4>Ali Hassan</h4><p>UI/UX Designer</p></div>
+            <div class="team-card"><div class="team-avatar">👨‍💼</div><h4>Zain Ahmed</h4><p>Project Manager</p></div>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="service">Service Interested In</label>
-          <select id="service">
-            <option value="">Select a service</option>
-            <option>UI/UX Design</option>
-            <option>Web Development</option>
-            <option>Social Media Marketing</option>
-            <option>SEO Optimization</option>
-            <option>Brand Identity</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="msg">Message</label>
-          <textarea id="msg" placeholder="Tell us about your project..."></textarea>
-        </div>
-        <button class="btn-submit" onclick="submitForm()">Send Message</button>
-        <div class="toast" id="toast">✓ Message sent! We'll get back to you soon.</div>
       </div>
-    </div>
-  </section>
+    </section>
+    <footer><p>© 2025 Digital Diva &nbsp;|&nbsp; Sector A, DHA Phase II, Islamabad, Pakistan</p></footer>
+  </div>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2025 Digital Diva &nbsp;|&nbsp; Sector A, DHA Phase II, Islamabad, Pakistan</p>
-  </footer>
+  <!-- SERVICES PAGE -->
+  <div class="page" id="page-services">
+    <section class="services-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our <span class="accent">Services</span></h2>
+          <p>Browse by category or view all</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="design">Design</button>
+          <button class="filter-btn" data-filter="development">Development</button>
+          <button class="filter-btn" data-filter="marketing">Marketing</button>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="cta-banner">
+          <h3>Ready to start your project?</h3>
+          <p>Get in touch with us today and let's build something amazing.</p>
+          <button class="btn-primary" onclick="showPage('contact')">Contact Us</button>
+        </div>
+      </div>
+    </section>
+    <footer><p>© 2025 Digital Diva &nbsp;|&nbsp; Sector A, DHA Phase II, Islamabad, Pakistan</p></footer>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div class="page" id="page-contact">
+    <section class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contact <span class="accent">Us</span></h2>
+          <p>We'd love to hear from you</p>
+        </div>
+        <div class="contact-grid">
+          <!-- Contact Info -->
+          <div class="contact-info">
+            <div class="info-card"><span class="info-icon">📍</span><div><strong>Address</strong><p>Sector A, DHA Phase II, Islamabad, Pakistan</p></div></div>
+            <div class="info-card"><span class="info-icon">📧</span><div><strong>Email</strong><p>zuukhan650@gmail.com</p></div></div>
+            <div class="info-card"><span class="info-icon">📱</span><div><strong>WhatsApp</strong><p>+92 314 1800726</p></div></div>
+            <a class="whatsapp-btn" href="https://wa.me/923141800726" target="_blank">
+              <span>💬</span> Chat on WhatsApp
+            </a>
+          </div>
+          <!-- Contact Form -->
+          <div class="form-wrap">
+            <form name="contact" method="POST" data-netlify="true" onsubmit="handleSubmit(event)">
+              <input type="hidden" name="form-name" value="contact"/>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input type="text" name="fname" placeholder="Sara" required/>
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input type="text" name="lname" placeholder="Khan"/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="sara@example.com" required/>
+              </div>
+              <div class="form-group">
+                <label>Service Interested In</label>
+                <select name="service">
+                  <option value="">Select a service</option>
+                  <option>UI/UX Design</option>
+                  <option>Web Development</option>
+                  <option>Social Media Marketing</option>
+                  <option>SEO Optimization</option>
+                  <option>Brand Identity</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea name="message" placeholder="Tell us about your project..." required></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Send Message</button>
+              <div class="toast" id="toast">✓ Message sent! We'll get back to you soon.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer><p>© 2025 Digital Diva &nbsp;|&nbsp; Sector A, DHA Phase II, Islamabad, Pakistan</p></footer>
+  </div>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a class="whatsapp-float" href="https://wa.me/923141800726" target="_blank" title="Chat on WhatsApp">💬</a>
 
   <script src="script.js"></script>
 </body>
